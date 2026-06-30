@@ -1,0 +1,479 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 12.0px 0.0px; font: 12.0px Times; -webkit-text-stroke: #000000}
+    span.s1 {font-kerning: none}
+  </style>
+</head>
+<body>
+<p class="p1"><span class="s1">&lt;!DOCTYPE html&gt;</span></p>
+<p class="p1"><span class="s1">&lt;html lang="es"&gt; &lt;head&gt; &lt;meta charset="UTF-8"&gt; &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt; &lt;title&gt;Deutsch Quiz — Aprende alemán&lt;/title&gt; &lt;style&gt; @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap');</span></p>
+<p class="p1"><span class="s1">*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }</span></p>
+<p class="p1"><span class="s1">{<br>
+--bg: #0F1117;<br>
+--surface: #1A1D27;<br>
+--surface2: #222536;<br>
+--border: #2E3248;<br>
+--text: #E8EAF6;<br>
+--text2: #8B91B5;<br>
+--accent: #6C63FF;<br>
+--accent2: #A78BFA;<br>
+--green: #22C55E;<br>
+--green-bg: #052E16;<br>
+--green-bd: #166534;<br>
+--red: #EF4444;<br>
+--red-bg: #2D0808;<br>
+--red-bd: #7F1D1D;<br>
+--gold: #F59E0B;<br>
+--der: #60A5FA;<br>
+--die: #F472B6;<br>
+--das: #34D399;<br>
+}</span></p>
+<p class="p1"><span class="s1">html, body { height: 100%; }</span></p>
+<p class="p1"><span class="s1">body {<br>
+font-family: 'Inter', sans-serif;<br>
+background: var(--bg);<br>
+color: var(--text);<br>
+min-height: 100vh;<br>
+display: flex;<br>
+flex-direction: column;<br>
+align-items: center;<br>
+padding: 0;<br>
+}</span></p>
+<p class="p1"><span class="s1">/* ── HEADER ── */<br>
+header {<br>
+width: 100%;<br>
+background: var(--surface);<br>
+border-bottom: 1px solid var(--border);<br>
+padding: 14px 32px;<br>
+display: flex;<br>
+align-items: center;<br>
+justify-content: space-between;<br>
+position: sticky;<br>
+top: 0;<br>
+z-index: 10;<br>
+}<br>
+.logo {<br>
+font-family: 'JetBrains Mono', monospace;<br>
+font-size: 18px;<br>
+font-weight: 700;<br>
+color: var(--text);<br>
+letter-spacing: -0.5px;<br>
+}<br>
+.logo span { color: var(--accent); }</span></p>
+<p class="p1"><span class="s1">/* ── BARRA DE PROGRESO ── */<br>
+.progress-wrap {<br>
+flex: 1;<br>
+max-width: 360px;<br>
+margin: 0 32px;<br>
+}<br>
+.progress-meta {<br>
+display: flex;<br>
+justify-content: space-between;<br>
+font-size: 12px;<br>
+color: var(--text2);<br>
+margin-bottom: 6px;<br>
+}<br>
+.progress-bar {<br>
+height: 6px;<br>
+background: var(--border);<br>
+border-radius: 99px;<br>
+overflow: hidden;<br>
+}<br>
+.progress-fill {<br>
+height: 100%;<br>
+background: linear-gradient(90deg, var(--accent), var(--accent2));<br>
+border-radius: 99px;<br>
+transition: width 0.4s cubic-bezier(.4,0,.2,1);<br>
+}</span></p>
+<p class="p1"><span class="s1">/* ── STATS ── */<br>
+.stats {<br>
+display: flex;<br>
+gap: 20px;<br>
+font-size: 13px;<br>
+}<br>
+.stat { display: flex; align-items: center; gap: 5px; color: var(--text2); }<br>
+.stat-dot { width: 8px; height: 8px; border-radius: 50%; }<br>
+.stat-dot.green { background: var(--green); }<br>
+.stat-dot.red { background: var(--red); }<br>
+.stat-num { font-weight: 600; color: var(--text); }</span></p>
+<p class="p1"><span class="s1">/* ── PANTALLA DE INICIO ── */<br>
+#start-screen {<br>
+flex: 1;<br>
+display: flex;<br>
+flex-direction: column;<br>
+align-items: center;<br>
+justify-content: center;<br>
+padding: 40px 20px;<br>
+text-align: center;<br>
+}<br>
+.start-badge {<br>
+background: linear-gradient(135deg, var(--accent), var(--accent2));<br>
+color: white;<br>
+font-size: 11px;<br>
+font-weight: 700;<br>
+letter-spacing: 1.5px;<br>
+text-transform: uppercase;<br>
+padding: 5px 14px;<br>
+border-radius: 99px;<br>
+margin-bottom: 24px;<br>
+display: inline-block;<br>
+}<br>
+.start-title {<br>
+font-size: clamp(36px, 6vw, 64px);<br>
+font-weight: 900;<br>
+line-height: 1.1;<br>
+margin-bottom: 16px;<br>
+background: linear-gradient(135deg, #E8EAF6, var(--accent2));<br>
+-webkit-background-clip: text;<br>
+-webkit-text-fill-color: transparent;<br>
+background-clip: text;<br>
+}<br>
+.start-sub {<br>
+font-size: 16px;<br>
+color: var(--text2);<br>
+max-width: 480px;<br>
+line-height: 1.6;<br>
+margin-bottom: 40px;<br>
+}<br>
+.artikel-legend {<br>
+display: flex;<br>
+gap: 16px;<br>
+margin-bottom: 40px;<br>
+flex-wrap: wrap;<br>
+justify-content: center;<br>
+}<br>
+.art-pill {<br>
+padding: 6px 16px;<br>
+border-radius: 99px;<br>
+font-weight: 700;<br>
+font-size: 15px;<br>
+font-family: 'JetBrains Mono', monospace;<br>
+}<br>
+.art-pill.der { background: rgba(96,165,250,.15); color: var(--der); border: 1px solid rgba(96,165,250,.3); }<br>
+.art-pill.die { background: rgba(244,114,182,.15); color: var(--die); border: 1px solid rgba(244,114,182,.3); }<br>
+.art-pill.das { background: rgba(52,211,153,.15); color: var(--das); border: 1px solid rgba(52,211,153,.3); }<br>
+.info-grid {<br>
+display: grid;<br>
+grid-template-columns: repeat(3, 1fr);<br>
+gap: 12px;<br>
+max-width: 520px;<br>
+width: 100%;<br>
+margin-bottom: 40px;<br>
+}<br>
+.info-box {<br>
+background: var(--surface);<br>
+border: 1px solid var(--border);<br>
+border-radius: 14px;<br>
+padding: 20px 16px;<br>
+text-align: center;<br>
+}<br>
+.info-num {<br>
+font-size: 32px;<br>
+font-weight: 900;<br>
+font-family: 'JetBrains Mono', monospace;<br>
+background: linear-gradient(135deg, var(--accent), var(--accent2));<br>
+-webkit-background-clip: text;<br>
+-webkit-text-fill-color: transparent;<br>
+background-clip: text;<br>
+}<br>
+.info-label { font-size: 12px; color: var(--text2); margin-top: 4px; }<br>
+.btn-start {<br>
+background: linear-gradient(135deg, var(--accent), var(--accent2));<br>
+color: white;<br>
+border: none;<br>
+border-radius: 14px;<br>
+padding: 16px 48px;<br>
+font-size: 17px;<br>
+font-weight: 700;<br>
+cursor: pointer;<br>
+letter-spacing: 0.3px;<br>
+transition: transform .15s, box-shadow .15s;<br>
+box-shadow: 0 4px 24px rgba(108,99,255,.4);<br>
+}<br>
+.btn-start { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(108,99,255,.5); }<br>
+.btn-start { transform: translateY(0); }</span></p>
+<p class="p1"><span class="s1">/* ── PANTALLA DE JUEGO ── */<br>
+#game-screen { display: none; flex: 1; width: 100%; max-width: 680px; padding: 40px 20px; flex-direction: column; align-items: center; }</span></p>
+<p class="p1"><span class="s1">.cat-badge { display: none; }</span></p>
+<p class="p1"><span class="s1">/* ── TARJETA PALABRA ── */<br>
+.word-card {<br>
+width: 100%;<br>
+background: var(--surface);<br>
+border: 1px solid var(--border);<br>
+border-radius: 24px;<br>
+padding: 40px 32px;<br>
+text-align: center;<br>
+margin-bottom: 28px;<br>
+position: relative;<br>
+overflow: hidden;<br>
+}<br>
+.word-card::before {<br>
+content: '';<br>
+position: absolute;<br>
+top: 0; left: 0; right: 0;<br>
+height: 3px;<br>
+background: var(--art-color, var(--accent));<br>
+transition: background 0.3s;<br>
+}<br>
+.artikel-tag {<br>
+font-family: 'JetBrains Mono', monospace;<br>
+font-size: 14px;<br>
+font-weight: 700;<br>
+padding: 5px 16px;<br>
+border-radius: 99px;<br>
+display: inline-block;<br>
+margin-bottom: 16px;<br>
+letter-spacing: 0.5px;<br>
+}<br>
+.artikel-tag.der { background: rgba(96,165,250,.15); color: var(--der); border: 1px solid rgba(96,165,250,.3); }<br>
+.artikel-tag.die { background: rgba(244,114,182,.15); color: var(--die); border: 1px solid rgba(244,114,182,.3); }<br>
+.artikel-tag.das { background: rgba(52,211,153,.15); color: var(--das); border: 1px solid rgba(52,211,153,.3); }<br>
+.artikel-tag.none { background: rgba(139,145,181,.1); color: var(--text2); border: 1px solid var(--border); }</span></p>
+<p class="p1"><span class="s1">.word-de {<br>
+font-size: clamp(30px, 5vw, 48px);<br>
+font-weight: 900;<br>
+color: var(--text);<br>
+letter-spacing: -1px;<br>
+line-height: 1.1;<br>
+margin-bottom: 8px;<br>
+}<br>
+.word-category { display: none; }</span></p>
+<p class="p1"><span class="s1">/* ── OPCIONES ── */<br>
+.options { width: 100%; display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px; }</span></p>
+<p class="p1"><span class="s1">.option-btn {<br>
+width: 100%;<br>
+background: var(--surface);<br>
+border: 1.5px solid var(--border);<br>
+border-radius: 14px;<br>
+padding: 18px 24px;<br>
+font-size: 16px;<br>
+font-weight: 500;<br>
+color: var(--text);<br>
+cursor: pointer;<br>
+text-align: left;<br>
+transition: all .18s cubic-bezier(.4,0,.2,1);<br>
+display: flex;<br>
+align-items: center;<br>
+gap: 14px;<br>
+font-family: 'Inter', sans-serif;<br>
+position: relative;<br>
+overflow: hidden;<br>
+}<br>
+.option-btn() {<br>
+border-color: var(--accent);<br>
+background: rgba(108,99,255,.08);<br>
+transform: translateX(4px);<br>
+}<br>
+.option-btn() { transform: translateX(2px); }</span></p>
+<p class="p1"><span class="s1">.opt-letter {<br>
+width: 28px;<br>
+height: 28px;<br>
+min-width: 28px;<br>
+border-radius: 8px;<br>
+background: var(--surface2);<br>
+border: 1px solid var(--border);<br>
+display: flex;<br>
+align-items: center;<br>
+justify-content: center;<br>
+font-size: 12px;<br>
+font-weight: 700;<br>
+font-family: 'JetBrains Mono', monospace;<br>
+color: var(--text2);<br>
+transition: all .18s;<br>
+}</span></p>
+<p class="p1"><span class="s1">.option-btn.correct {<br>
+background: var(--green-bg);<br>
+border-color: var(--green-bd);<br>
+color: #86EFAC;<br>
+transform: none;<br>
+animation: pulse-green .4s ease;<br>
+}<br>
+.option-btn.correct .opt-letter {<br>
+background: var(--green);<br>
+color: white;<br>
+border-color: var(--green);<br>
+}<br>
+.option-btn.wrong {<br>
+background: var(--red-bg);<br>
+border-color: var(--red-bd);<br>
+color: #FCA5A5;<br>
+transform: none;<br>
+animation: shake .4s ease;<br>
+}<br>
+.option-btn.wrong .opt-letter {<br>
+background: var(--red);<br>
+color: white;<br>
+border-color: var(--red);<br>
+}<br>
+.option-btn.disabled-neutral {<br>
+opacity: 0.35;<br>
+cursor: not-allowed;<br>
+transform: none;<br>
+}<br>
+.option-btn { cursor: not-allowed; }</span></p>
+<p class="p1"><span class="s1">.check-icon {<br>
+margin-left: auto;<br>
+font-size: 20px;<br>
+display: none;<br>
+}<br>
+.option-btn.correct .check-icon,<br>
+.option-btn.wrong .check-icon { display: block; }</span></p>
+<p class="p1"><span class="s1">@keyframes pulse-green {<br>
+0% { box-shadow: 0 0 0 0 rgba(34,197,94,.5); }<br>
+70% { box-shadow: 0 0 0 10px rgba(34,197,94,0); }<br>
+100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); }<br>
+}<br>
+@keyframes shake {<br>
+0%,100% { transform: translateX(0); }<br>
+20% { transform: translateX(-6px); }<br>
+40% { transform: translateX(6px); }<br>
+60% { transform: translateX(-4px); }<br>
+80% { transform: translateX(4px); }<br>
+}</span></p>
+<p class="p1"><span class="s1">/* ── FEEDBACK ── */<br>
+.feedback-box {<br>
+width: 100%;<br>
+border-radius: 14px;<br>
+padding: 14px 20px;<br>
+font-size: 14px;<br>
+font-weight: 500;<br>
+display: none;<br>
+align-items: center;<br>
+gap: 10px;<br>
+margin-bottom: 16px;<br>
+line-height: 1.5;<br>
+}<br>
+.feedback-box.show { display: flex; }<br>
+.feedback-box.correct { background: var(--green-bg); border: 1px solid var(--green-bd); color: #86EFAC; }<br>
+.feedback-box.wrong { background: var(--red-bg); border: 1px solid var(--red-bd); color: #FCA5A5; }<br>
+.feedback-icon { font-size: 20px; flex-shrink: 0; }</span></p>
+<p class="p1"><span class="s1">/* ── BOTÓN SIGUIENTE ── */<br>
+.btn-next {<br>
+width: 100%;<br>
+background: linear-gradient(135deg, var(--accent), var(--accent2));<br>
+color: white;<br>
+border: none;<br>
+border-radius: 14px;<br>
+padding: 16px;<br>
+font-size: 16px;<br>
+font-weight: 700;<br>
+cursor: pointer;<br>
+display: none;<br>
+align-items: center;<br>
+justify-content: center;<br>
+gap: 8px;<br>
+transition: transform .15s, box-shadow .15s;<br>
+font-family: 'Inter', sans-serif;<br>
+box-shadow: 0 4px 20px rgba(108,99,255,.35);<br>
+}<br>
+.btn-next.show { display: flex; }<br>
+.btn-next { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(108,99,255,.45); }<br>
+.btn-next { transform: translateY(0); }</span></p>
+<p class="p1"><span class="s1">/* ── PANTALLA FINAL ── */<br>
+#end-screen {<br>
+display: none;<br>
+flex: 1;<br>
+flex-direction: column;<br>
+align-items: center;<br>
+justify-content: center;<br>
+padding: 40px 20px;<br>
+text-align: center;<br>
+}<br>
+.end-emoji { font-size: 72px; margin-bottom: 24px; }<br>
+.end-title { font-size: 40px; font-weight: 900; margin-bottom: 8px; }<br>
+.end-sub { font-size: 16px; color: var(--text2); margin-bottom: 40px; }<br>
+.results-grid {<br>
+display: grid;<br>
+grid-template-columns: repeat(3, 1fr);<br>
+gap: 12px;<br>
+max-width: 480px;<br>
+width: 100%;<br>
+margin-bottom: 40px;<br>
+}<br>
+.result-box {<br>
+background: var(--surface);<br>
+border: 1px solid var(--border);<br>
+border-radius: 16px;<br>
+padding: 20px 12px;<br>
+}<br>
+.result-num {<br>
+font-size: 36px;<br>
+font-weight: 900;<br>
+font-family: 'JetBrains Mono', monospace;<br>
+}<br>
+.result-num.green { color: var(--green); }<br>
+.result-num.red { color: var(--red); }<br>
+.result-num.gold { color: var(--gold); }<br>
+.result-label { font-size: 12px; color: var(--text2); margin-top: 4px; }<br>
+.score-bar-wrap { max-width: 480px; width: 100%; margin-bottom: 32px; }<br>
+.score-bar-label { display: flex; justify-content: space-between; font-size: 13px; color: var(--text2); margin-bottom: 8px; }<br>
+.score-bar { height: 10px; background: var(--border); border-radius: 99px; overflow: hidden; }<br>
+.score-bar-fill {<br>
+height: 100%;<br>
+border-radius: 99px;<br>
+background: linear-gradient(90deg, var(--green), #86EFAC);<br>
+transition: width 1s cubic-bezier(.4,0,.2,1);<br>
+}<br>
+.btn-restart {<br>
+background: linear-gradient(135deg, var(--accent), var(--accent2));<br>
+color: white;<br>
+border: none;<br>
+border-radius: 14px;<br>
+padding: 14px 40px;<br>
+font-size: 16px;<br>
+font-weight: 700;<br>
+cursor: pointer;<br>
+transition: transform .15s, box-shadow .15s;<br>
+font-family: 'Inter', sans-serif;<br>
+box-shadow: 0 4px 20px rgba(108,99,255,.35);<br>
+}<br>
+.btn-restart { transform: translateY(-2px); }</span></p>
+<p class="p1"><span class="s1">/* ── TECLADO HINT ── */<br>
+.keyboard-hint {<br>
+font-size: 11px;<br>
+color: var(--text2);<br>
+margin-top: 12px;<br>
+display: flex;<br>
+gap: 12px;<br>
+justify-content: center;<br>
+align-items: center;<br>
+flex-wrap: wrap;<br>
+}<br>
+.key {<br>
+background: var(--surface2);<br>
+border: 1px solid var(--border);<br>
+border-radius: 5px;<br>
+padding: 2px 7px;<br>
+font-family: 'JetBrains Mono', monospace;<br>
+font-size: 10px;<br>
+}</span></p>
+<p class="p1"><span class="s1">@media (max-width: 600px) {<br>
+header { padding: 10px 16px; }<br>
+.progress-wrap { margin: 0 12px; }<br>
+.stats { gap: 12px; }<br>
+.info-grid, .results-grid { grid-template-columns: repeat(3, 1fr); }<br>
+#game-screen { padding: 24px 16px; }<br>
+.word-card { padding: 28px 20px; }<br>
+.option-btn { padding: 14px 18px; font-size: 15px; }<br>
+}<br>
+&lt;/style&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/head&gt; &lt;body&gt;</span></p>
+<p class="p1"><span class="s1">&lt;!-- HEADER --&gt;</span></p>
+<p class="p1"><span class="s1">&lt;header&gt; &lt;div class="logo"&gt;deutsch&lt;span&gt;quiz&lt;/span&gt;&lt;/div&gt; &lt;div class="progress-wrap"&gt; &lt;div class="progress-meta"&gt; &lt;span id="prog-label"&gt;0 / 648&lt;/span&gt; &lt;span id="prog-pct"&gt;0%&lt;/span&gt; &lt;/div&gt; &lt;div class="progress-bar"&gt;&lt;div class="progress-fill" id="prog-fill" style="width:0%"&gt;&lt;/div&gt;&lt;/div&gt; &lt;/div&gt; &lt;div class="stats"&gt; &lt;div class="stat"&gt;&lt;div class="stat-dot green"&gt;&lt;/div&gt;&lt;span class="stat-num" id="s-correct"&gt;0&lt;/span&gt;&lt;/div&gt; &lt;div class="stat"&gt;&lt;div class="stat-dot red"&gt;&lt;/div&gt;&lt;span class="stat-num" id="s-wrong"&gt;0&lt;/span&gt;&lt;/div&gt; &lt;/div&gt; &lt;/header&gt;</span></p>
+<p class="p1"><span class="s1">&lt;!-- PANTALLA DE INICIO --&gt;</span></p>
+<p class="p1"><span class="s1">&lt;div id="start-screen"&gt; &lt;div class="start-badge"&gt;🇩🇪 Vocabulario alemán&lt;/div&gt; &lt;h1 class="start-title"&gt;Aprende alemán&lt;br&gt;jugando&lt;/h1&gt; &lt;p class="start-sub"&gt;Aparece cada palabra en alemán con su artículo. Elige el significado correcto en español. ¡Sin trampa, sin red!&lt;/p&gt; &lt;div class="artikel-legend"&gt; &lt;div class="art-pill der"&gt;der — masculino&lt;/div&gt; &lt;div class="art-pill die"&gt;die — femenino&lt;/div&gt; &lt;div class="art-pill das"&gt;das — neutro&lt;/div&gt; &lt;/div&gt; &lt;div class="info-grid"&gt; &lt;div class="info-box"&gt;&lt;div class="info-num" id="total-count"&gt;648&lt;/div&gt;&lt;div class="info-label"&gt;palabras&lt;/div&gt;&lt;/div&gt; &lt;div class="info-box"&gt;&lt;div class="info-num"&gt;23&lt;/div&gt;&lt;div class="info-label"&gt;categorías&lt;/div&gt;&lt;/div&gt; &lt;div class="info-box"&gt;&lt;div class="info-num"&gt;3&lt;/div&gt;&lt;div class="info-label"&gt;opciones&lt;/div&gt;&lt;/div&gt; &lt;/div&gt; &lt;button class="btn-start" onclick="startGame()"&gt;Empezar el quiz →&lt;/button&gt; &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;!-- PANTALLA DE JUEGO --&gt;</span></p>
+<p class="p1"><span class="s1">&lt;div id="game-screen"&gt; &lt;div class="cat-badge" id="cat-badge"&gt;Categoría&lt;/div&gt; &lt;div class="word-card" id="word-card"&gt; &lt;div class="artikel-tag" id="art-tag"&gt;der&lt;/div&gt; &lt;div class="word-de" id="word-de"&gt;Wort&lt;/div&gt; &lt;div class="word-category" id="word-cat"&gt;Categoría&lt;/div&gt; &lt;/div&gt; &lt;div class="options" id="options"&gt;&lt;/div&gt; &lt;div class="feedback-box" id="feedback"&gt; &lt;span class="feedback-icon" id="fb-icon"&gt;✓&lt;/span&gt; &lt;span id="fb-text"&gt;Correcto&lt;/span&gt; &lt;/div&gt; &lt;button class="btn-next" id="btn-next" onclick="nextQuestion()"&gt; Siguiente palabra &lt;span&gt;→&lt;/span&gt; &lt;/button&gt; &lt;div class="keyboard-hint"&gt; &lt;span&gt;&lt;span class="key"&gt;1&lt;/span&gt;&lt;span class="key"&gt;2&lt;/span&gt;&lt;span class="key"&gt;3&lt;/span&gt; seleccionar&lt;/span&gt; &lt;span&gt;&lt;span class="key"&gt;Enter&lt;/span&gt; siguiente&lt;/span&gt; &lt;/div&gt; &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;!-- PANTALLA FINAL --&gt;</span></p>
+<p class="p1"><span class="s1">&lt;div id="end-screen"&gt; &lt;div class="end-emoji" id="end-emoji"&gt;🎉&lt;/div&gt; &lt;h2 class="end-title" id="end-title"&gt;¡Quiz completado!&lt;/h2&gt; &lt;p class="end-sub" id="end-sub"&gt;Aquí están tus resultados&lt;/p&gt; &lt;div class="results-grid"&gt; &lt;div class="result-box"&gt;&lt;div class="result-num green" id="r-correct"&gt;0&lt;/div&gt;&lt;div class="result-label"&gt;Correctas&lt;/div&gt;&lt;/div&gt; &lt;div class="result-box"&gt;&lt;div class="result-num red" id="r-wrong"&gt;0&lt;/div&gt;&lt;div class="result-label"&gt;Incorrectas&lt;/div&gt;&lt;/div&gt; &lt;div class="result-box"&gt;&lt;div class="result-num gold" id="r-pct"&gt;0%&lt;/div&gt;&lt;div class="result-label"&gt;Precisión&lt;/div&gt;&lt;/div&gt; &lt;/div&gt; &lt;div class="score-bar-wrap"&gt; &lt;div class="score-bar-label"&gt;&lt;span&gt;Puntuación final&lt;/span&gt;&lt;span id="r-pct2"&gt;0%&lt;/span&gt;&lt;/div&gt; &lt;div class="score-bar"&gt;&lt;div class="score-bar-fill" id="score-bar-fill" style="width:0%"&gt;&lt;/div&gt;&lt;/div&gt; &lt;/div&gt; &lt;button class="btn-restart" onclick="restartGame()"&gt;Jugar de nuevo →&lt;/button&gt; &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;script&gt; // ══════════════════════════════════════════ // BANCO DE PALABRAS COMPLETO (648 palabras) // ══════════════════════════════════════════ const PALABRAS = [ // PERSONAS ["der","Mann","el hombre","Personas"],["die","Frau","la mujer","Personas"],["das","Kind","el niño/la niña","Personas"], ["der","Mensch","el ser humano / la persona","Personas"],["der","Vater","el padre","Personas"],["die","Mutter","la madre","Personas"], ["der","Sohn","el hijo","Personas"],["die","Tochter","la hija","Personas"],["der","Bruder","el hermano","Personas"], ["die","Schwester","la hermana","Personas"],["der","Freund","el amigo / el novio","Personas"],["die","Freundin","la amiga / la novia","Personas"], ["der","Kollege","el colega","Personas"],["die","Kollegin","la colega (f.)","Personas"],["der","Chef","el jefe","Personas"], ["die","Chefin","la jefa","Personas"],["der","Lehrer","el profesor","Personas"],["die","Lehrerin","la profesora","Personas"], ["der","Schüler","el alumno","Personas"],["die","Schülerin","la alumna","Personas"],["der","Student","el estudiante","Personas"], ["die","Studentin","la estudiante (f.)","Personas"],["der","Arzt","el médico","Personas"],["die","Ärztin","la médica","Personas"], ["der","Nachbar","el vecino","Personas"],["die","Nachbarin","la vecina","Personas"],["der","Gast","el invitado / el huésped","Personas"], ["der","Kunde","el cliente","Personas"],["die","Kundin","la clienta","Personas"],["der","Herr","el señor","Personas"], ["die","Dame","la dama / la señora","Personas"],["das","Mädchen","la chica","Personas"],["der","Junge","el chico","Personas"], ["das","Baby","el bebé","Personas"],["der","Erwachsene","el adulto","Personas"],["der","Jugendliche","el joven / adolescente","Personas"], ["der","Senior","el mayor / el anciano","Personas"],["die","Seniorin","la mayor / la anciana","Personas"], ["der","Onkel","el tío","Personas"],["die","Tante","la tía","Personas"],["der","Großvater","el abuelo","Personas"], ["die","Großmutter","la abuela","Personas"],["der","Enkel","el nieto","Personas"],["die","Enkelin","la nieta","Personas"], ["die","Familie","la familia","Personas"],["das","Paar","la pareja","Personas"],["die","Gruppe","el grupo","Personas"], ["die","Gesellschaft","la sociedad","Personas"],["das","Team","el equipo","Personas"],["der","Partner","el compañero / socio","Personas"], // CUERPO ["der","Kopf","la cabeza","Cuerpo"],["das","Gesicht","la cara","Cuerpo"],["das","Auge","el ojo","Cuerpo"], ["das","Ohr","la oreja / el oído","Cuerpo"],["die","Nase","la nariz","Cuerpo"],["der","Mund","la boca","Cuerpo"], ["der","Zahn","el diente","Cuerpo"],["die","Lippe","el labio","Cuerpo"],["die","Zunge","la lengua","Cuerpo"], ["der","Hals","el cuello / la garganta","Cuerpo"],["die","Schulter","el hombro","Cuerpo"],["der","Arm","el brazo","Cuerpo"], ["die","Hand","la mano","Cuerpo"],["der","Finger","el dedo","Cuerpo"],["der","Rücken","la espalda","Cuerpo"], ["der","Bauch","el abdomen / la barriga","Cuerpo"],["das","Bein","la pierna","Cuerpo"],["der","Fuß","el pie","Cuerpo"], ["das","Knie","la rodilla","Cuerpo"],["das","Herz","el corazón","Cuerpo"],["die","Haut","la piel","Cuerpo"], ["das","Haar","el cabello / el pelo","Cuerpo"],["das","Blut","la sangre","Cuerpo"],["der","Körper","el cuerpo","Cuerpo"], ["das","Gehirn","el cerebro","Cuerpo"], // CASA ["das","Haus","la casa","Casa"],["die","Wohnung","el apartamento / el piso","Casa"],["das","Zimmer","la habitación","Casa"], ["die","Küche","la cocina","Casa"],["das","Badezimmer","el cuarto de baño","Casa"],["das","Wohnzimmer","la sala de estar","Casa"], ["das","Schlafzimmer","el dormitorio","Casa"],["der","Keller","el sótano","Casa"],["der","Dachboden","el desván / el ático","Casa"], ["der","Balkon","el balcón","Casa"],["der","Garten","el jardín","Casa"],["die","Tür","la puerta","Casa"], ["das","Fenster","la ventana","Casa"],["die","Wand","la pared","Casa"],["der","Boden","el suelo","Casa"], ["die","Decke","el techo / la manta","Casa"],["die","Treppe","la escalera","Casa"],["der","Aufzug","el ascensor","Casa"], ["der","Tisch","la mesa","Casa"],["der","Stuhl","la silla","Casa"],["das","Sofa","el sofá","Casa"], ["das","Bett","la cama","Casa"],["der","Schrank","el armario","Casa"],["das","Regal","la estantería","Casa"], ["die","Lampe","la lámpara","Casa"],["der","Spiegel","el espejo","Casa"],["das","Bild","el cuadro / la imagen","Casa"], ["der","Teppich","la alfombra","Casa"],["die","Heizung","la calefacción","Casa"],["der","Strom","la electricidad","Casa"], // COMIDA ["das","Essen","la comida","Comida"],["das","Frühstück","el desayuno","Comida"],["das","Mittagessen","el almuerzo","Comida"], ["das","Abendessen","la cena","Comida"],["das","Brot","el pan","Comida"],["die","Butter","la mantequilla","Comida"], ["das","Ei","el huevo","Comida"],["die","Milch","la leche","Comida"],["der","Käse","el queso","Comida"], ["das","Fleisch","la carne","Comida"],["der","Fisch","el pescado / el pez","Comida"],["das","Huhn","el pollo","Comida"], ["das","Gemüse","las verduras","Comida"],["das","Obst","la fruta","Comida"],["der","Apfel","la manzana","Comida"], ["die","Banane","el plátano","Comida"],["die","Tomate","el tomate","Comida"],["die","Kartoffel","la papa / la patata","Comida"], ["die","Zwiebel","la cebolla","Comida"],["der","Reis","el arroz","Comida"],["die","Nudeln","los fideos / la pasta","Comida"], ["die","Suppe","la sopa","Comida"],["der","Salat","la ensalada","Comida"],["der","Kuchen","el pastel / la torta","Comida"], ["die","Schokolade","el chocolate","Comida"],["das","Wasser","el agua","Comida"],["der","Kaffee","el café","Comida"], ["der","Tee","el té","Comida"],["der","Saft","el jugo","Comida"],["das","Bier","la cerveza","Comida"], ["der","Wein","el vino","Comida"],["das","Glas","el vaso / el cristal","Comida"],["die","Tasse","la taza","Comida"], ["der","Teller","el plato","Comida"],["die","Gabel","el tenedor","Comida"],["das","Messer","el cuchillo","Comida"], ["der","Löffel","la cuchara","Comida"],["die","Flasche","la botella","Comida"],["der","Zucker","el azúcar","Comida"], ["das","Salz","la sal","Comida"], // ROPA ["die","Kleidung","la ropa","Ropa"],["das","Hemd","la camisa","Ropa"],["die","Bluse","la blusa","Ropa"], ["die","Hose","el pantalón","Ropa"],["der","Rock","la falda","Ropa"],["das","Kleid","el vestido","Ropa"], ["der","Anzug","el traje","Ropa"],["die","Jacke","la chaqueta","Ropa"],["der","Mantel","el abrigo","Ropa"], ["der","Pullover","el jersey / el suéter","Ropa"],["das","T-Shirt","la camiseta","Ropa"],["die","Jeans","los vaqueros / los jeans","Ropa"], ["der","Schuh","el zapato","Ropa"],["der","Stiefel","la bota","Ropa"],["die","Socke","el calcetín","Ropa"], ["die","Unterwäsche","la ropa interior","Ropa"],["der","Hut","el sombrero","Ropa"],["die","Mütze","el gorro","Ropa"], ["der","Schal","la bufanda","Ropa"],["die","Handschuhe","los guantes","Ropa"],["die","Tasche","el bolso / la bolsa","Ropa"], ["der","Rucksack","la mochila","Ropa"],["der","Gürtel","el cinturón","Ropa"],["die","Brille","las gafas / los anteojos","Ropa"], ["die","Uhr","el reloj","Ropa"], // CIUDAD ["die","Stadt","la ciudad","Ciudad"],["das","Dorf","el pueblo","Ciudad"],["die","Straße","la calle","Ciudad"], ["der","Platz","la plaza / el lugar","Ciudad"],["der","Markt","el mercado","Ciudad"],["das","Geschäft","la tienda","Ciudad"], ["das","Kaufhaus","el centro comercial","Ciudad"],["der","Supermarkt","el supermercado","Ciudad"],["die","Bäckerei","la panadería","Ciudad"], ["die","Apotheke","la farmacia","Ciudad"],["das","Krankenhaus","el hospital","Ciudad"],["die","Schule","la escuela","Ciudad"], ["die","Universität","la universidad","Ciudad"],["die","Bibliothek","la biblioteca","Ciudad"],["das","Museum","el museo","Ciudad"], ["das","Theater","el teatro","Ciudad"],["das","Kino","el cine","Ciudad"],["das","Restaurant","el restaurante","Ciudad"], ["das","Café","la cafetería","Ciudad"],["die","Bank","el banco","Ciudad"],["das","Hotel","el hotel","Ciudad"], ["der","Bahnhof","la estación de tren","Ciudad"],["der","Flughafen","el aeropuerto","Ciudad"],["die","Haltestelle","la parada de autobús","Ciudad"], ["das","Rathaus","el ayuntamiento","Ciudad"],["die","Kirche","la iglesia","Ciudad"],["der","Park","el parque","Ciudad"], ["das","Schwimmbad","la piscina","Ciudad"],["das","Sportzentrum","el centro deportivo","Ciudad"],["die","Post","la oficina de correos","Ciudad"], ["die","Polizei","la policía","Ciudad"],["die","Feuerwehr","los bomberos","Ciudad"],["das","Büro","la oficina","Ciudad"], ["die","Fabrik","la fábrica","Ciudad"],["das","Gebäude","el edificio","Ciudad"],["die","Brücke","el puente","Ciudad"], ["der","Tunnel","el túnel","Ciudad"],["der","Hafen","el puerto","Ciudad"],["die","Kreuzung","el cruce / la intersección","Ciudad"], ["der","Parkplatz","el estacionamiento","Ciudad"], // TRANSPORTE ["das","Auto","el coche / el carro","Transporte"],["das","Fahrrad","la bicicleta","Transporte"],["das","Motorrad","la motocicleta","Transporte"], ["der","Bus","el autobús","Transporte"],["die","Bahn","el tren / el ferrocarril","Transporte"],["die","U-Bahn","el metro","Transporte"], ["die","Straßenbahn","el tranvía","Transporte"],["das","Flugzeug","el avión","Transporte"],["das","Schiff","el barco","Transporte"], ["das","Taxi","el taxi","Transporte"],["der","Zug","el tren","Transporte"],["der","Wagen","el vehículo / el vagón","Transporte"], ["der","Führerschein","el carné de conducir","Transporte"],["die","Fahrt","el viaje / el trayecto","Transporte"],["die","Reise","el viaje","Transporte"], ["der","Weg","el camino","Transporte"],["die","Richtung","la dirección","Transporte"],["die","Strecke","el tramo / la ruta","Transporte"], ["der","Verkehr","el tráfico","Transporte"],["die","Ampel","el semáforo","Transporte"], // NATURALEZA ["die","Natur","la naturaleza","Naturaleza"],["der","Wald","el bosque","Naturaleza"],["der","Berg","la montaña","Naturaleza"], ["das","Tal","el valle","Naturaleza"],["der","Fluss","el río","Naturaleza"],["der","See","el lago","Naturaleza"], ["das","Meer","el mar","Naturaleza"],["der","Strand","la playa","Naturaleza"],["die","Insel","la isla","Naturaleza"], ["das","Feld","el campo de cultivo","Naturaleza"],["die","Wiese","el prado","Naturaleza"],["der","Baum","el árbol","Naturaleza"], ["die","Blume","la flor","Naturaleza"],["das","Gras","la hierba","Naturaleza"],["der","Stein","la piedra","Naturaleza"], ["die","Erde","la tierra","Naturaleza"],["das","Feuer","el fuego","Naturaleza"],["die","Luft","el aire","Naturaleza"], ["der","Himmel","el cielo","Naturaleza"],["die","Sonne","el sol","Naturaleza"],["der","Mond","la luna","Naturaleza"], ["der","Stern","la estrella","Naturaleza"],["der","Regen","la lluvia","Naturaleza"],["der","Schnee","la nieve","Naturaleza"], ["der","Wind","el viento","Naturaleza"],["das","Gewitter","la tormenta","Naturaleza"],["die","Wolke","la nube","Naturaleza"], ["das","Eis","el hielo","Naturaleza"],["die","Hitze","el calor","Naturaleza"],["die","Kälte","el frío","Naturaleza"], // ANIMALES ["der","Hund","el perro","Animales"],["die","Katze","el gato / la gata","Animales"],["das","Pferd","el caballo","Animales"], ["die","Kuh","la vaca","Animales"],["das","Schwein","el cerdo","Animales"],["das","Schaf","la oveja","Animales"], ["die","Ziege","la cabra","Animales"],["der","Vogel","el pájaro","Animales"],["die","Maus","el ratón","Animales"], ["der","Bär","el oso","Animales"],["der","Wolf","el lobo","Animales"],["der","Fuchs","el zorro","Animales"], ["der","Hase","el conejo / la liebre","Animales"],["die","Schlange","la serpiente","Animales"],["der","Löwe","el león","Animales"], ["der","Tiger","el tigre","Animales"],["der","Elefant","el elefante","Animales"],["die","Ente","el pato","Animales"], ["der","Affe","el mono","Animales"],["der","Adler","el águila","Animales"], // TRABAJO ["die","Arbeit","el trabajo","Trabajo"],["der","Beruf","la profesión","Trabajo"],["das","Unternehmen","la empresa","Trabajo"], ["die","Firma","la empresa / la firma","Trabajo"],["das","Gehalt","el salario","Trabajo"],["der","Lohn","el sueldo","Trabajo"], ["die","Stelle","el puesto de trabajo","Trabajo"],["der","Vertrag","el contrato","Trabajo"],["die","Besprechung","la reunión","Trabajo"], ["das","Projekt","el proyecto","Trabajo"],["der","Auftrag","el encargo / el pedido","Trabajo"],["der","Urlaub","las vacaciones","Trabajo"], ["die","Pause","el descanso / la pausa","Trabajo"],["der","Ingenieur","el ingeniero","Trabajo"],["die","Krankenschwester","la enfermera","Trabajo"], ["der","Anwalt","el abogado","Trabajo"],["die","Anwältin","la abogada","Trabajo"],["der","Koch","el cocinero","Trabajo"], ["die","Köchin","la cocinera","Trabajo"],["der","Fahrer","el conductor","Trabajo"],["der","Polizist","el policía","Trabajo"], ["der","Bauer","el agricultor","Trabajo"],["die","Bäuerin","la agricultora","Trabajo"], // EDUCACIÓN ["die","Bildung","la educación","Educación"],["das","Studium","los estudios universitarios","Educación"],["die","Ausbildung","la formación profesional","Educación"], ["das","Fach","la asignatura / la materia","Educación"],["die","Prüfung","el examen","Educación"],["die","Note","la nota / la calificación","Educación"], ["das","Zeugnis","el certificado / el boletín","Educación"],["der","Unterricht","la clase / la enseñanza","Educación"],["die","Hausaufgabe","la tarea / los deberes","Educación"], ["das","Heft","el cuaderno","Educación"],["der","Stift","el bolígrafo / el lápiz","Educación"],["der","Bleistift","el lápiz","Educación"], ["das","Papier","el papel","Educación"],["die","Tafel","la pizarra","Educación"],["der","Computer","el ordenador / la computadora","Educación"], ["das","Internet","el internet","Educación"],["die","Sprache","el idioma / la lengua","Educación"],["das","Wort","la palabra","Educación"], ["der","Satz","la frase / la oración","Educación"],["die","Grammatik","la gramática","Educación"],["das","Vokabular","el vocabulario","Educación"], ["die","Übung","el ejercicio / la práctica","Educación"],["der","Text","el texto","Educación"],["die","Frage","la pregunta","Educación"], ["die","Antwort","la respuesta","Educación"],["der","Fehler","el error / el fallo","Educación"],["die","Lösung","la solución","Educación"], ["das","Ergebnis","el resultado","Educación"],["der","Kurs","el curso","Educación"],["das","Buch","el libro","Educación"], // SALUD ["die","Gesundheit","la salud","Salud"],["die","Krankheit","la enfermedad","Salud"],["der","Schmerz","el dolor","Salud"], ["das","Fieber","la fiebre","Salud"],["der","Husten","la tos","Salud"],["der","Schnupfen","el resfriado","Salud"], ["die","Grippe","la gripe","Salud"],["die","Allergie","la alergia","Salud"],["das","Medikament","el medicamento","Salud"], ["die","Tablette","la pastilla","Salud"],["das","Rezept","la receta médica","Salud"],["die","Operation","la operación","Salud"], ["der","Unfall","el accidente","Salud"],["die","Verletzung","la lesión / la herida","Salud"],["der","Verband","el vendaje","Salud"], ["die","Praxis","la consulta médica","Salud"],["der","Termin","la cita","Salud"],["die","Versicherung","el seguro","Salud"], ["der","Impfstoff","la vacuna","Salud"], // TIEMPO ["die","Zeit","el tiempo / la hora","Tiempo"],["der","Tag","el día","Tiempo"],["die","Nacht","la noche","Tiempo"], ["der","Morgen","la mañana","Tiempo"],["der","Mittag","el mediodía","Tiempo"],["der","Abend","la tarde-noche","Tiempo"], ["die","Stunde","la hora","Tiempo"],["die","Minute","el minuto","Tiempo"],["die","Sekunde","el segundo","Tiempo"], ["die","Woche","la semana","Tiempo"],["der","Monat","el mes","Tiempo"],["das","Jahr","el año","Tiempo"], ["das","Datum","la fecha","Tiempo"],["der","Montag","el lunes","Tiempo"],["der","Dienstag","el martes","Tiempo"], ["der","Mittwoch","el miércoles","Tiempo"],["der","Donnerstag","el jueves","Tiempo"],["der","Freitag","el viernes","Tiempo"], ["der","Samstag","el sábado","Tiempo"],["der","Sonntag","el domingo","Tiempo"],["der","Januar","enero","Tiempo"], ["der","Februar","febrero","Tiempo"],["der","März","marzo","Tiempo"],["der","April","abril","Tiempo"], ["der","Mai","mayo","Tiempo"],["der","Juni","junio","Tiempo"],["der","Juli","julio","Tiempo"], ["der","August","agosto","Tiempo"],["der","September","septiembre","Tiempo"],["der","Oktober","octubre","Tiempo"], ["der","November","noviembre","Tiempo"],["der","Dezember","diciembre","Tiempo"],["der","Frühling","la primavera","Tiempo"], ["der","Sommer","el verano","Tiempo"],["der","Herbst","el otoño","Tiempo"],["der","Winter","el invierno","Tiempo"], ["das","Wetter","el tiempo meteorológico","Tiempo"],["die","Temperatur","la temperatura","Tiempo"],["der","Grad","el grado","Tiempo"], ["die","Vergangenheit","el pasado","Tiempo"],["die","Gegenwart","el presente","Tiempo"],["die","Zukunft","el futuro","Tiempo"], // EMOCIONES ["die","Freude","la alegría","Emociones"],["die","Trauer","la tristeza","Emociones"],["die","Angst","el miedo / la angustia","Emociones"], ["die","Wut","la rabia / el enojo","Emociones"],["die","Überraschung","la sorpresa","Emociones"],["die","Liebe","el amor","Emociones"], ["der","Hass","el odio","Emociones"],["die","Hoffnung","la esperanza","Emociones"],["die","Enttäuschung","la decepción","Emociones"], ["das","Vertrauen","la confianza","Emociones"],["die","Einsamkeit","la soledad","Emociones"],["das","Glück","la felicidad / la suerte","Emociones"], ["das","Unglück","la desgracia","Emociones"],["der","Stolz","el orgullo","Emociones"],["die","Scham","la vergüenza","Emociones"], ["die","Eifersucht","los celos","Emociones"],["die","Neugier","la curiosidad","Emociones"],["die","Langeweile","el aburrimiento","Emociones"], ["der","Stress","el estrés","Emociones"],["die","Entspannung","la relajación","Emociones"], // COMUNICACIÓN ["das","Gespräch","la conversación","Comunicación"],["die","Nachricht","el mensaje / la noticia","Comunicación"], ["der","Brief","la carta","Comunicación"],["die","E-Mail","el correo electrónico","Comunicación"],["das","Telefon","el teléfono","Comunicación"], ["das","Handy","el móvil / el celular","Comunicación"],["der","Anruf","la llamada telefónica","Comunicación"], ["die","Zeitung","el periódico","Comunicación"],["die","Zeitschrift","la revista","Comunicación"], ["der","Artikel","el artículo","Comunicación"],["der","Bericht","el informe / el reportaje","Comunicación"], ["die","Werbung","la publicidad","Comunicación"],["das","Radio","la radio","Comunicación"],["der","Fernseher","el televisor","Comunicación"], ["die","Sendung","el programa de TV / radio","Comunicación"],["das","Netz","la red","Comunicación"],["die","App","la aplicación","Comunicación"], // DEPORTES Y OCIO ["der","Sport","el deporte","Deportes"],["das","Spiel","el juego / el partido","Deportes"],["der","Fußball","el fútbol","Deportes"], ["der","Basketball","el baloncesto","Deportes"],["das","Tennis","el tenis","Deportes"],["das","Schwimmen","la natación","Deportes"], ["der","Spieler","el jugador","Deportes"],["die","Spielerin","la jugadora","Deportes"],["der","Trainer","el entrenador","Deportes"], ["das","Tor","el gol / la portería","Deportes"],["der","Ball","el balón / la pelota","Deportes"],["der","Sieg","la victoria","Deportes"], ["die","Niederlage","la derrota","Deportes"],["die","Musik","la música","Deportes"],["das","Konzert","el concierto","Deportes"], ["der","Film","la película","Deportes"],["das","Foto","la foto","Deportes"],["die","Kamera","la cámara","Deportes"], ["das","Hobby","el hobby / el pasatiempo","Deportes"],["die","Party","la fiesta","Deportes"], // DINERO ["das","Geld","el dinero","Dinero"],["der","Euro","el euro","Dinero"],["der","Preis","el precio","Dinero"], ["die","Rechnung","la factura / la cuenta","Dinero"],["der","Einkauf","la compra","Dinero"],["der","Verkauf","la venta","Dinero"], ["das","Angebot","la oferta","Dinero"],["der","Rabatt","el descuento","Dinero"],["die","Steuer","el impuesto","Dinero"], ["der","Kredit","el crédito / el préstamo","Dinero"],["die","Schulden","las deudas","Dinero"],["das","Konto","la cuenta bancaria","Dinero"], ["die","Karte","la tarjeta","Dinero"],["der","Gewinn","la ganancia / el beneficio","Dinero"],["der","Verlust","la pérdida","Dinero"], ["die","Wirtschaft","la economía","Dinero"],["das","Produkt","el producto","Dinero"], // TECNOLOGÍA ["der","Laptop","el portátil / la laptop","Tecnología"],["das","Smartphone","el teléfono inteligente","Tecnología"], ["das","Tablet","la tableta","Tecnología"],["der","Bildschirm","la pantalla","Tecnología"],["die","Tastatur","el teclado","Tecnología"], ["der","Drucker","la impresora","Tecnología"],["das","Programm","el programa","Tecnología"],["die","Software","el software","Tecnología"], ["die","Datei","el archivo","Tecnología"],["der","Ordner","la carpeta","Tecnología"],["das","Passwort","la contraseña","Tecnología"], ["das","Netzwerk","la red informática","Tecnología"],["die","Website","el sitio web","Tecnología"],["der","Akku","la batería","Tecnología"], ["der","Chip","el chip / el microchip","Tecnología"], // POLÍTICA ["das","Land","el país","Política"],["der","Staat","el estado","Política"],["die","Regierung","el gobierno","Política"], ["das","Gesetz","la ley","Política"],["das","Recht","el derecho","Política"],["die","Pflicht","el deber / la obligación","Política"], ["die","Freiheit","la libertad","Política"],["die","Demokratie","la democracia","Política"],["die","Partei","el partido político","Política"], ["die","Wahl","la elección / el voto","Política"],["der","Krieg","la guerra","Política"],["der","Frieden","la paz","Política"], ["die","Grenze","la frontera","Política"],["der","Pass","el pasaporte","Política"],["der","Ausweis","el documento de identidad","Política"], ["die","Kultur","la cultura","Política"],["die","Religion","la religión","Política"],["die","Tradition","la tradición","Política"], ["die","Gleichheit","la igualdad","Política"], // CIENCIA ["die","Wissenschaft","la ciencia","Ciencia"],["die","Forschung","la investigación","Ciencia"],["das","Experiment","el experimento","Ciencia"], ["die","Theorie","la teoría","Ciencia"],["die","Energie","la energía","Ciencia"],["die","Kraft","la fuerza","Ciencia"], ["die","Geschwindigkeit","la velocidad","Ciencia"],["das","Gewicht","el peso","Ciencia"],["die","Größe","el tamaño / la altura","Ciencia"], ["die","Länge","la longitud / el largo","Ciencia"],["die","Breite","el ancho / la anchura","Ciencia"],["die","Höhe","la altura","Ciencia"], ["die","Tiefe","la profundidad","Ciencia"],["der","Beweis","la prueba / la evidencia","Ciencia"],["die","Mathematik","las matemáticas","Ciencia"], ["die","Physik","la física","Ciencia"],["die","Chemie","la química","Ciencia"],["die","Biologie","la biología","Ciencia"],["die","Medizin","la medicina","Ciencia"], // ABSTRACTOS ["die","Idee","la idea","Abstractos"],["der","Begriff","el concepto / el término","Abstractos"],["das","Problem","el problema","Abstractos"], ["der","Grund","la razón / el motivo","Abstractos"],["das","Ziel","el objetivo / la meta","Abstractos"],["der","Plan","el plan","Abstractos"], ["die","Möglichkeit","la posibilidad","Abstractos"],["die","Chance","la oportunidad","Abstractos"],["die","Gefahr","el peligro","Abstractos"], ["das","Risiko","el riesgo","Abstractos"],["der","Erfolg","el éxito","Abstractos"],["die","Verantwortung","la responsabilidad","Abstractos"], ["die","Entscheidung","la decisión","Abstractos"],["die","Veränderung","el cambio","Abstractos"],["das","Wachstum","el crecimiento","Abstractos"], ["die","Entwicklung","el desarrollo","Abstractos"],["der","Fortschritt","el progreso","Abstractos"],["die","Bedeutung","el significado / la importancia","Abstractos"], ["der","Einfluss","la influencia","Abstractos"],["die","Wirkung","el efecto / el impacto","Abstractos"],["die","Beziehung","la relación","Abstractos"], ["der","Unterschied","la diferencia","Abstractos"],["die","Ähnlichkeit","la similitud / el parecido","Abstractos"], ["die","Meinung","la opinión","Abstractos"],["die","Kritik","la crítica","Abstractos"],["das","Verständnis","la comprensión","Abstractos"], ["die","Erfahrung","la experiencia","Abstractos"],["die","Erinnerung","el recuerdo","Abstractos"],["die","Wahrheit","la verdad","Abstractos"], ["die","Lüge","la mentira","Abstractos"],["die","Gerechtigkeit","la justicia","Abstractos"],["der","Wert","el valor","Abstractos"], ["die","Qualität","la calidad","Abstractos"],["der","Vorteil","la ventaja","Abstractos"],["der","Nachteil","la desventaja","Abstractos"], ["die","Ausnahme","la excepción","Abstractos"],["die","Regel","la regla / la norma","Abstractos"], // OBJETOS ["der","Schlüssel","la llave","Objetos"],["die","Kerze","la vela","Objetos"],["der","Stecker","el enchufe / el conector","Objetos"], ["die","Batterie","la pila / la batería","Objetos"],["die","Schere","las tijeras","Objetos"],["der","Klebstoff","el pegamento","Objetos"], ["der","Pinsel","el pincel","Objetos"],["der","Hammer","el martillo","Objetos"],["die","Schraube","el tornillo","Objetos"], ["der","Nagel","el clavo","Objetos"],["das","Werkzeug","la herramienta","Objetos"],["die","Waschmaschine","la lavadora","Objetos"], ["der","Kühlschrank","el refrigerador","Objetos"],["der","Herd","la cocina / el fogón","Objetos"],["der","Backofen","el horno","Objetos"], ["die","Mikrowelle","el microondas","Objetos"],["der","Staubsauger","la aspiradora","Objetos"],["der","Mülleimer","el cubo de basura","Objetos"], ["die","Seife","el jabón","Objetos"],["das","Shampoo","el champú","Objetos"],["das","Handtuch","la toalla","Objetos"], ["das","Kissen","el cojín / la almohada","Objetos"],["der","Vorhang","la cortina","Objetos"],["das","Notizbuch","el cuaderno de notas","Objetos"],["die","Farbe","el color / la pintura","Objetos"], // GEOGRAFÍA ["die","Hauptstadt","la capital","Geografía"],["die","Bevölkerung","la población","Geografía"],["der","Einwohner","el habitante","Geografía"], ["die","Fläche","la superficie / el área","Geografía"],["die","Region","la región","Geografía"],["das","Gebiet","el territorio / la zona","Geografía"], ["die","Küste","la costa","Geografía"],["die","Ebene","la llanura","Geografía"],["das","Gebirge","la cordillera","Geografía"], ["die","Wüste","el desierto","Geografía"],["der","Dschungel","la selva / la jungla","Geografía"],["der","Kontinent","el continente","Geografía"], ]; // ══════════════════════════════════════════ // LÓGICA DEL JUEGO // ══════════════════════════════════════════ let queue = []; let current = 0; let correctCount = 0; let wrongCount = 0; let answered = false; let totalWords = PALABRAS.length; function shuffle(arr) { const a = [...arr]; for (let i = a.length - 1; i &gt; 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; } function getDistractors(correctIdx, count = 2) { const correctCat = PALABRAS[correctIdx][3]; const correctTrad = PALABRAS[correctIdx][2]; // Preferir distractores de la misma categoría para más dificultad let pool = PALABRAS .map((p, i) =&gt; ({ i, p })) .filter(({ i, p }) =&gt; i !== correctIdx &amp;&amp; p[2] !== correctTrad); // Mezclar y tomar los primeros N const mixed = shuffle(pool); return mixed.slice(0, count).map(x =&gt; x.p[2]); } function startGame() { queue = shuffle(PALABRAS.map((_, i) =&gt; i)); current = 0; correctCount = 0; wrongCount = 0; document.getElementById('start-screen').style.display = 'none'; document.getElementById('end-screen').style.display = 'none'; document.getElementById('game-screen').style.display = 'flex'; document.getElementById('total-count').textContent = totalWords; updateStats(); renderQuestion(); } function updateStats() { document.getElementById('s-correct').textContent = correctCount; document.getElementById('s-wrong').textContent = wrongCount; const done = current; const pct = Math.round((done / totalWords) * 100); document.getElementById('prog-label').textContent = `${done} / ${totalWords}`; document.getElementById('prog-pct').textContent = `${pct}%`; document.getElementById('prog-fill').style.width = pct + '%'; } function renderQuestion() { answered = false; const idx = queue[current]; const [art, word, trad, cat] = PALABRAS[idx]; // Artículo y color const artTag = document.getElementById('art-tag'); artTag.textContent = art; artTag.className = 'artikel-tag ' + (art === 'der' ? 'der' : art === 'die' ? 'die' : 'das'); const artColors = { der: '#60A5FA', die: '#F472B6', das: '#34D399' }; document.getElementById('word-card').style.setProperty('--art-color', artColors[art] || '#6C63FF'); document.getElementById('word-de').textContent = word; document.getElementById('word-cat').textContent = cat; document.getElementById('cat-badge').textContent = cat; // Opciones const distractors = getDistractors(idx); const options = shuffle([trad, ...distractors]); const letters = ['A', 'B', 'C']; const container = document.getElementById('options'); container.innerHTML = ''; options.forEach((opt, i) =&gt; { const btn = document.createElement('button'); btn.className = 'option-btn'; btn.innerHTML = ` &lt;div class="opt-letter"&gt;${letters[i]}&lt;/div&gt; &lt;span&gt;${opt}&lt;/span&gt; &lt;span class="check-icon"&gt;&lt;/span&gt; `; btn.dataset.answer = opt; btn.dataset.correct = trad; btn.addEventListener('click', () =&gt; selectOption(btn, opt === trad, trad)); container.appendChild(btn); }); // Reset feedback y botón const fb = document.getElementById('feedback'); fb.className = 'feedback-box'; document.getElementById('btn-next').className = 'btn-next'; } function selectOption(btn, isCorrect, correctAnswer) { if (answered) return; answered = true; const allBtns = document.querySelectorAll('.option-btn'); if (isCorrect) { btn.className = 'option-btn correct'; btn.querySelector('.check-icon').textContent = '✓'; correctCount++; showFeedback(true, '¡Correcto!'); } else { btn.className = 'option-btn wrong'; btn.querySelector('.check-icon').textContent = '✗'; wrongCount++; // Marcar la correcta allBtns.forEach(b =&gt; { if (b.dataset.answer === correctAnswer) { b.className = 'option-btn correct'; b.querySelector('.check-icon').textContent = '✓'; } }); showFeedback(false, `Incorrecto — la respuesta era: "${correctAnswer}"`); } // Deshabilitar el resto allBtns.forEach(b =&gt; { b.disabled = true; if (b !== btn &amp;&amp; b.dataset.answer !== correctAnswer) { b.classList.add('disabled-neutral'); } }); updateStats(); document.getElementById('btn-next').className = 'btn-next show'; } function showFeedback(isCorrect, msg) { const fb = document.getElementById('feedback'); fb.className = 'feedback-box show ' + (isCorrect ? 'correct' : 'wrong'); document.getElementById('fb-icon').textContent = isCorrect ? '✓' : '✗'; document.getElementById('fb-text').textContent = msg; } function nextQuestion() { current++; if (current &gt;= totalWords) { showEndScreen(); } else { renderQuestion(); } } function showEndScreen() { document.getElementById('game-screen').style.display = 'none'; const end = document.getElementById('end-screen'); end.style.display = 'flex'; const pct = Math.round((correctCount / totalWords) * 100); const emoji = pct === 100 ? '🏆' : pct &gt;= 80 ? '🎉' : pct &gt;= 60 ? '👍' : pct &gt;= 40 ? '💪' : '📚'; const title = pct === 100 ? '¡Perfecto absoluto!' : pct &gt;= 80 ? '¡Excelente resultado!' : pct &gt;= 60 ? '¡Buen trabajo!' : pct &gt;= 40 ? '¡Sigue practicando!' : '¡Vuelve a intentarlo!'; document.getElementById('end-emoji').textContent = emoji; document.getElementById('end-title').textContent = title; document.getElementById('end-sub').textContent = `Completaste las ${totalWords} palabras del quiz.`; document.getElementById('r-correct').textContent = correctCount; document.getElementById('r-wrong').textContent = wrongCount; document.getElementById('r-pct').textContent = pct + '%'; document.getElementById('r-pct2').textContent = pct + '%'; // Animación barra setTimeout(() =&gt; { document.getElementById('score-bar-fill').style.width = pct + '%'; }, 200); // Actualizar barra de progreso document.getElementById('prog-fill').style.width = '100%'; document.getElementById('prog-label').textContent = `${totalWords} / ${totalWords}`; document.getElementById('prog-pct').textContent = '100%'; } function restartGame() { startGame(); } // ── TECLADO ── document.addEventListener('keydown', e =&gt; { if (document.getElementById('game-screen').style.display === 'none') return; const btns = document.querySelectorAll('.option-btn:not(:disabled)'); if (!answered) { if (e.key === '1' &amp;&amp; btns[0]) btns[0].click(); if (e.key === '2' &amp;&amp; btns[1]) btns[1].click(); if (e.key === '3' &amp;&amp; btns[2]) btns[2].click(); } if (answered &amp;&amp; (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); nextQuestion(); } }); // Inicializar total en la pantalla de inicio document.getElementById('total-count').textContent = PALABRAS.length; &lt;/script&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/body&gt; &lt;/html&gt;</span></p>
+</body>
+</html>
